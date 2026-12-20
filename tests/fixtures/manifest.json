@@ -1,0 +1,13 @@
+{
+  "positive_snap_clean_44k.wav": 2,
+  "positive_snap_clean_48k.wav": 2,
+  "positive_snap_quiet_48k.wav": 1,
+  "positive_snap_reverb_48k.wav": 1,
+  "negative_silence_48k.wav": 0,
+  "negative_noise_floor_48k.wav": 0,
+  "negative_desk_thud_48k.wav": 0,
+  "negative_speech_bursts_48k.wav": 0,
+  "negative_applause_48k.wav": 0,
+  "negative_clipped_bump_48k.wav": 0,
+  "mixed_presentation_48k.wav": 3
+}
