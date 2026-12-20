@@ -5,7 +5,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from snapslide.voice.model_manager import DEFAULT_VOSK_MODEL_NAME, resolve_model_path
+from orpheus.voice.model_manager import DEFAULT_VOSK_MODEL_NAME, resolve_model_path
 
 
 def test_resolve_model_path_explicit(tmp_path: Path) -> None:

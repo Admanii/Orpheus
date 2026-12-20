@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import json
 
-from snapslide.core.events import SlideAction
-from snapslide.voice.phrases import PhraseMatcher, build_grammar_json, normalize_transcript
+from orpheus.core.events import SlideAction
+from orpheus.voice.phrases import PhraseMatcher, build_grammar_json, normalize_transcript
 
 
 def test_normalize_transcript_strips_punctuation_and_collapses_whitespace() -> None:

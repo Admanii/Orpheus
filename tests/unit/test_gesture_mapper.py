@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from snapslide.control.gesture_mapper import GestureMapper
-from snapslide.core.config import ControlConfig
-from snapslide.core.events import ActionTriggered, SlideAction
-from snapslide.output.dry_run import DryRunController
-from snapslide.output.foreground import is_window_allowed
+from orpheus.control.gesture_mapper import GestureMapper
+from orpheus.core.config import ControlConfig
+from orpheus.core.events import ActionTriggered, SlideAction
+from orpheus.output.dry_run import DryRunController
+from orpheus.output.foreground import is_window_allowed
 
 
 def test_window_allowlist_matching() -> None:

@@ -1,4 +1,4 @@
-"""Unit tests for SnapSlideEngine lifecycle, controls, fault recovery, and listeners."""
+"""Unit tests for OrpheusEngine lifecycle, controls, fault recovery, and listeners."""
 
 from __future__ import annotations
 
@@ -7,11 +7,11 @@ from collections.abc import Iterator
 
 import numpy as np
 
-from snapslide.audio.device import AudioDeviceError
-from snapslide.core.config import AppConfig, ControlConfig, InputMode, OutputBackend
-from snapslide.core.engine import SnapSlideEngine
-from snapslide.core.events import AppEvent, EngineState, FaultOccurred
-from snapslide.output.dry_run import DryRunController
+from orpheus.audio.device import AudioDeviceError
+from orpheus.core.config import AppConfig, ControlConfig, InputMode, OutputBackend
+from orpheus.core.engine import OrpheusEngine
+from orpheus.core.events import AppEvent, EngineState, FaultOccurred
+from orpheus.output.dry_run import DryRunController
 
 
 class _FakeStream:
@@ -41,7 +41,7 @@ class _FakeStream:
 
 def test_engine_controls_listeners_and_backend_switch() -> None:
     ctrl = DryRunController()
-    engine = SnapSlideEngine(AppConfig(), controller=ctrl)
+    engine = OrpheusEngine(AppConfig(), controller=ctrl)
     seen: list[AppEvent] = []
 
     def listener(ev: AppEvent) -> None:
@@ -72,7 +72,7 @@ def test_engine_controls_listeners_and_backend_switch() -> None:
 def test_engine_worker_processes_stream_and_stops_cleanly() -> None:
     fake = _FakeStream([np.zeros(512, dtype=np.float32)], overflow_count=2)
     cfg = AppConfig(control=ControlConfig(input_mode=InputMode.SNAP))
-    engine = SnapSlideEngine(
+    engine = OrpheusEngine(
         cfg,
         controller=DryRunController(),
         stream_factory=lambda _cfg: fake,  # type: ignore[arg-type,return-value]
@@ -92,7 +92,7 @@ def test_engine_enters_fault_when_audio_open_fails() -> None:
         raise AudioDeviceError("mic unplugged")
 
     cfg = AppConfig(control=ControlConfig(input_mode=InputMode.SNAP))
-    engine = SnapSlideEngine(
+    engine = OrpheusEngine(
         cfg,
         controller=DryRunController(),
         stream_factory=failing_factory,  # type: ignore[arg-type]

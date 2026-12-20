@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-from snapslide.core.logging_setup import configure_logging
+from orpheus.core.logging_setup import configure_logging
 
 
 def test_configure_logging_creates_rotating_file(tmp_path: Path) -> None:
@@ -13,13 +13,13 @@ def test_configure_logging_creates_rotating_file(tmp_path: Path) -> None:
         level="DEBUG", log_dir=tmp_path, enable_console=False, enable_file=True
     )
     assert log_path is not None
-    logger = logging.getLogger("snapslide.test_logging")
-    logger.info("hello snapslide")
+    logger = logging.getLogger("orpheus.test_logging")
+    logger.info("hello orpheus")
     assert log_path.exists()
-    assert "hello snapslide" in log_path.read_text(encoding="utf-8")
+    assert "hello orpheus" in log_path.read_text(encoding="utf-8")
 
     # Clean up handlers so tmp_path unlocks cleanly on Windows.
-    root = logging.getLogger("snapslide")
+    root = logging.getLogger("orpheus")
     for h in list(root.handlers):
         root.removeHandler(h)
         h.close()

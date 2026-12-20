@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import pytest
 
-from snapslide.audio.device import (
+from orpheus.audio.device import (
     AudioDeviceError,
     AudioDeviceInfo,
     negotiate_stream_params,
@@ -40,7 +40,7 @@ def test_resolve_errors_clearly() -> None:
 
 def test_negotiate_uses_native_sample_rate_not_hardcoded_44k() -> None:
     dev = _sample_devices()[0]  # native 48000 Hz
-    with patch("snapslide.audio.device.sd.check_input_settings", return_value=None):
+    with patch("orpheus.audio.device.sd.check_input_settings", return_value=None):
         params = negotiate_stream_params(dev, target_block_ms=8.0)
     assert params.sample_rate == 48000
     assert params.block_size in (256, 512)
@@ -54,6 +54,6 @@ def test_negotiate_falls_back_when_preferred_rate_rejected() -> None:
         if samplerate != 48000:
             raise ValueError("Unsupported rate")
 
-    with patch("snapslide.audio.device.sd.check_input_settings", side_effect=fake_check):
+    with patch("orpheus.audio.device.sd.check_input_settings", side_effect=fake_check):
         params = negotiate_stream_params(dev, preferred_sample_rate=44100)
     assert params.sample_rate == 48000

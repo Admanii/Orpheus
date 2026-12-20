@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from snapslide.core.config import (
+from orpheus.core.config import (
     AppConfig,
     ControlConfig,
     DetectorConfig,

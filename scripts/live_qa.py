@@ -5,9 +5,9 @@ from __future__ import annotations
 import sys
 import time
 
-from snapslide.core.config import OutputBackend, load_config
-from snapslide.core.engine import SnapSlideEngine
-from snapslide.core.events import ActionTriggered, AppEvent, FaultOccurred, SnapDetected
+from orpheus.core.config import OutputBackend, load_config
+from orpheus.core.engine import OrpheusEngine
+from orpheus.core.events import ActionTriggered, AppEvent, FaultOccurred, SnapDetected
 
 
 def main() -> int:
@@ -35,7 +35,7 @@ def main() -> int:
         elif isinstance(ev, FaultOccurred):
             print(f"FAULT [{ev.component}] {ev.message}", file=sys.stderr)
 
-    engine = SnapSlideEngine(cfg, include_rejected_logs=True)
+    engine = OrpheusEngine(cfg, include_rejected_logs=True)
     engine.add_listener(on_event)
     engine.start()
     print(

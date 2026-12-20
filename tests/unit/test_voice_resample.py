@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from snapslide.voice.resample import TARGET_SAMPLE_RATE, StreamingPCM16Resampler
+from orpheus.voice.resample import TARGET_SAMPLE_RATE, StreamingPCM16Resampler
 
 
 def test_passthrough_at_16khz() -> None:

@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from snapslide.control.state_machine import SnapStateMachine
-from snapslide.core.clock import FakeClock
-from snapslide.core.config import ControlConfig, GestureMode
-from snapslide.core.events import ActionTriggered, EngineState, SlideAction
+from orpheus.control.state_machine import SnapStateMachine
+from orpheus.core.clock import FakeClock
+from orpheus.core.config import ControlConfig, GestureMode
+from orpheus.core.events import ActionTriggered, EngineState, SlideAction
 
 
 def test_single_only_triggers_next_and_respects_cooldown() -> None:

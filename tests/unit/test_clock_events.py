@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from snapslide.core.clock import FakeClock, SystemClock, ms_to_ns, ns_to_ms
+from orpheus.core.clock import FakeClock, SystemClock, ms_to_ns, ns_to_ms
 
 
 def test_fake_clock_advances_deterministically() -> None:

@@ -9,7 +9,7 @@ labels: bug
 <!-- A clear summary of what happened and what you expected. -->
 
 ## Environment
-- SnapSlide version / release:
+- Orpheus version / release:
 - Install type: Portable `.exe` / Source install
 - OS version (e.g., Windows 11 24H2):
 - Python version (if source install):
@@ -23,7 +23,7 @@ labels: bug
 3.
 
 ## Relevant Logs / Output
-<!-- Output of `snapslide diagnose`, `snapslide run --dry-run --verbose`, or relevant lines from `%APPDATA%\snapslide\logs\snapslide.log`. Do not attach personal audio recordings. -->
+<!-- Output of `orpheus diagnose`, `orpheus run --dry-run --verbose`, or relevant lines from `%APPDATA%\orpheus\logs\orpheus.log`. Do not attach personal audio recordings. -->
 ```text
 
 ```

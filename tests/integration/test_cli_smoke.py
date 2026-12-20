@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from snapslide.cli import main
+from orpheus.cli import main
 
 FIXTURES_DIR = Path(__file__).resolve().parents[1] / "fixtures"
 
@@ -12,7 +12,7 @@ FIXTURES_DIR = Path(__file__).resolve().parents[1] / "fixtures"
 def test_cli_help_and_version(capsys) -> None:
     assert main([]) == 0
     out = capsys.readouterr().out
-    assert "snapslide" in out.lower()
+    assert "orpheus" in out.lower()
 
 
 def test_cli_eval_on_fixtures(capsys) -> None:

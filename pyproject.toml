@@ -3,12 +3,12 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "snapslide"
+name = "orpheus"
 version = "0.1.0"
 description = "Windows-first, offline hands-free slide controller (finger snaps and voice commands)."
 readme = "README.md"
 requires-python = ">=3.11"
-license = "MIT"
+license = {file = "LICENSE"}
 authors = [{name = "Muhammad Ahmed"}]
 keywords = [
     "presentation",
@@ -59,10 +59,10 @@ Repository = "https://github.com/Admanii/Orpheus"
 Issues = "https://github.com/Admanii/Orpheus/issues"
 
 [project.scripts]
-snapslide = "snapslide.cli:main"
+orpheus = "orpheus.cli:main"
 
 [project.gui-scripts]
-snapslide-tray = "snapslide.ui.tray:main"
+orpheus-tray = "orpheus.ui.tray:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -83,7 +83,7 @@ indent-style = "space"
 [tool.mypy]
 python_version = "3.11"
 mypy_path = "src"
-packages = ["snapslide"]
+packages = ["orpheus"]
 warn_unused_configs = true
 warn_redundant_casts = true
 warn_unused_ignores = true
@@ -92,9 +92,9 @@ check_untyped_defs = true
 
 [[tool.mypy.overrides]]
 module = [
-    "snapslide.core.*",
-    "snapslide.detection.*",
-    "snapslide.control.*",
+    "orpheus.core.*",
+    "orpheus.detection.*",
+    "orpheus.control.*",
 ]
 strict = true
 

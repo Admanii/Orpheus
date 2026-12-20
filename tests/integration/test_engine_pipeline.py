@@ -1,4 +1,4 @@
-"""Integration tests streaming synthetic audio through SnapSlideEngine."""
+"""Integration tests streaming synthetic audio through OrpheusEngine."""
 
 from __future__ import annotations
 
@@ -7,12 +7,12 @@ from pathlib import Path
 
 import numpy as np
 
-from snapslide.control.state_machine import EngineState
-from snapslide.core.clock import FakeClock
-from snapslide.core.config import AppConfig, ControlConfig, DetectorConfig, GestureMode
-from snapslide.core.engine import SnapSlideEngine
-from snapslide.core.events import ActionTriggered, SlideAction
-from snapslide.output.dry_run import DryRunController
+from orpheus.control.state_machine import EngineState
+from orpheus.core.clock import FakeClock
+from orpheus.core.config import AppConfig, ControlConfig, DetectorConfig, GestureMode
+from orpheus.core.engine import OrpheusEngine
+from orpheus.core.events import ActionTriggered, SlideAction
+from orpheus.output.dry_run import DryRunController
 
 _FIXTURE_SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "generate_fixtures.py"
 _spec = importlib.util.spec_from_file_location("generate_fixtures", _FIXTURE_SCRIPT)
@@ -40,7 +40,7 @@ def test_engine_mixed_presentation_stream() -> None:
     clk = FakeClock()
     ctrl = DryRunController()
     cfg = AppConfig(control=ControlConfig(gesture_mode=GestureMode.SINGLE_ONLY, cooldown_ms=600.0))
-    engine = SnapSlideEngine(cfg, controller=ctrl, clock=clk)
+    engine = OrpheusEngine(cfg, controller=ctrl, clock=clk)
 
     chunk_size = 256
     for start in range(0, mixed.shape[0], chunk_size):
@@ -60,7 +60,7 @@ def test_engine_vision_gate_blocks_when_false() -> None:
     clk = FakeClock()
     ctrl = DryRunController()
     cfg = AppConfig(detector=DetectorConfig(vision_gate_enabled=True))
-    engine = SnapSlideEngine(cfg, controller=ctrl, clock=clk, vision_gate=lambda _ts: False)
+    engine = OrpheusEngine(cfg, controller=ctrl, clock=clk, vision_gate=lambda _ts: False)
 
     for start in range(0, audio.shape[0], 256):
         chunk = audio[start : start + 256]
@@ -86,7 +86,7 @@ def test_engine_double_snap_triggers_previous() -> None:
             cooldown_ms=500.0,
         )
     )
-    engine = SnapSlideEngine(cfg, controller=ctrl, clock=clk)
+    engine = OrpheusEngine(cfg, controller=ctrl, clock=clk)
     actions_seen: list[ActionTriggered] = []
     engine.add_listener(
         lambda e: actions_seen.append(e) if isinstance(e, ActionTriggered) else None

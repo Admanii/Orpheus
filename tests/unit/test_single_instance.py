@@ -6,11 +6,11 @@ import uuid
 
 import pytest
 
-from snapslide.core.single_instance import AlreadyRunningError, SingleInstanceGuard
+from orpheus.core.single_instance import AlreadyRunningError, SingleInstanceGuard
 
 
 def test_single_instance_prevents_double_acquire() -> None:
-    name = f"Local\\SnapSlideTest_{uuid.uuid4().hex}"
+    name = f"Local\\OrpheusTest_{uuid.uuid4().hex}"
     first = SingleInstanceGuard(name)
     second = SingleInstanceGuard(name)
     try:
@@ -25,6 +25,6 @@ def test_single_instance_prevents_double_acquire() -> None:
 
 
 def test_single_instance_context_manager_raises() -> None:
-    name = f"Local\\SnapSlideTest_{uuid.uuid4().hex}"
+    name = f"Local\\OrpheusTest_{uuid.uuid4().hex}"
     with SingleInstanceGuard(name), pytest.raises(AlreadyRunningError), SingleInstanceGuard(name):
         pass

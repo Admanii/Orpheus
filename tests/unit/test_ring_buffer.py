@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from snapslide.audio.ring_buffer import SPSCRingBuffer
+from orpheus.audio.ring_buffer import SPSCRingBuffer
 
 
 def test_ring_buffer_invalid_capacity() -> None:

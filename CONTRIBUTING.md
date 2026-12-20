@@ -1,6 +1,6 @@
-# Contributing to SnapSlide
+# Contributing to Orpheus
 
-Thanks for your interest in contributing to SnapSlide!
+Thanks for your interest in contributing to Orpheus!
 
 ## Local Setup
 
@@ -21,7 +21,7 @@ pip install -e ".[vision]"       # Optional MediaPipe hand-gesture gate
 
 To test voice commands locally:
 ```powershell
-snapslide voice-setup
+orpheus voice-setup
 ```
 
 ## Before Opening a Pull Request
@@ -33,7 +33,7 @@ ruff check .
 ruff format --check .
 mypy
 python scripts/generate_fixtures.py
-pytest --cov=snapslide --cov-report=term-missing
+pytest --cov=orpheus --cov-report=term-missing
 ```
 
 ## Guidelines
@@ -48,7 +48,7 @@ pytest --cov=snapslide --cov-report=term-missing
 
 ```powershell
 pip install -e ".[dev,powerpoint,voice]"
-snapslide voice-setup
+orpheus voice-setup
 python scripts/build_icon.py
-pyinstaller --noconfirm packaging/snapslide.spec
+pyinstaller --noconfirm packaging/orpheus.spec
 ```

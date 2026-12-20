@@ -7,8 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
-from snapslide.audio.calibration import compute_calibration
-from snapslide.core.config import DetectorConfig
+from orpheus.audio.calibration import compute_calibration
+from orpheus.core.config import DetectorConfig
 
 _FIXTURE_SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "generate_fixtures.py"
 _spec = importlib.util.spec_from_file_location("generate_fixtures", _FIXTURE_SCRIPT)

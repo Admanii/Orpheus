@@ -1,14 +1,14 @@
-"""Generate the multi-resolution Windows icon (`packaging/snapslide.ico`)."""
+"""Generate the multi-resolution Windows icon (`packaging/orpheus.ico`)."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from snapslide.core.events import EngineState
-from snapslide.ui.tray import render_state_icon
+from orpheus.core.events import EngineState
+from orpheus.ui.tray import render_state_icon
 
 ROOT = Path(__file__).resolve().parents[1]
-ICON_PATH = ROOT / "packaging" / "snapslide.ico"
+ICON_PATH = ROOT / "packaging" / "orpheus.ico"
 
 
 def main() -> None:

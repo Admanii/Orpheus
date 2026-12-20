@@ -8,8 +8,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from snapslide.core.config import DetectorConfig
-from snapslide.detection.dsp import DSPSnapDetector
+from orpheus.core.config import DetectorConfig
+from orpheus.detection.dsp import DSPSnapDetector
 
 _FIXTURE_SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "generate_fixtures.py"
 _spec = importlib.util.spec_from_file_location("generate_fixtures", _FIXTURE_SCRIPT)

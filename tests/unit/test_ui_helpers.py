@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from snapslide.core.events import EngineState
-from snapslide.ui.hotkeys import normalize_hotkey_for_pynput
-from snapslide.ui.tray import render_state_icon
+from orpheus.core.events import EngineState
+from orpheus.ui.hotkeys import normalize_hotkey_for_pynput
+from orpheus.ui.tray import render_state_icon
 
 
 def test_normalize_hotkey_for_pynput() -> None:

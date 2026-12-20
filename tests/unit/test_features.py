@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from snapslide.detection.features import (
+from orpheus.detection.features import (
     compute_confidence,
     crest_factor,
     hf_lf_energy_ratio,

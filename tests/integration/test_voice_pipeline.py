@@ -1,4 +1,4 @@
-"""Integration tests for voice-command mode inside SnapSlideEngine."""
+"""Integration tests for voice-command mode inside OrpheusEngine."""
 
 from __future__ import annotations
 
@@ -8,10 +8,10 @@ import time
 import numpy as np
 import numpy.typing as npt
 
-from snapslide.core.clock import FakeClock
-from snapslide.core.config import AppConfig, ControlConfig, InputMode, VoiceConfig
-from snapslide.core.engine import SnapSlideEngine
-from snapslide.core.events import (
+from orpheus.core.clock import FakeClock
+from orpheus.core.config import AppConfig, ControlConfig, InputMode, VoiceConfig
+from orpheus.core.engine import OrpheusEngine
+from orpheus.core.events import (
     ActionTriggered,
     AppEvent,
     EngineState,
@@ -19,8 +19,8 @@ from snapslide.core.events import (
     SlideAction,
     VoiceCommandDetected,
 )
-from snapslide.output.dry_run import DryRunController
-from snapslide.voice.base import VoiceCommandResult, VoiceModelError
+from orpheus.output.dry_run import DryRunController
+from orpheus.voice.base import VoiceCommandResult, VoiceModelError
 
 
 class _FakeStream:
@@ -102,7 +102,7 @@ def test_voice_mode_dispatches_next_and_previous_and_respects_pause() -> None:
         control=ControlConfig(input_mode=InputMode.VOICE, cooldown_ms=200.0),
         voice=VoiceConfig(cooldown_ms=300.0),
     )
-    engine = SnapSlideEngine(
+    engine = OrpheusEngine(
         cfg,
         controller=ctrl,
         clock=clk,
@@ -142,7 +142,7 @@ def test_voice_only_model_failure_enters_fault_and_emits_event() -> None:
     events: list[AppEvent] = []
     rec = _ScriptedVoiceRecognizer([], fail_msg="model missing")
     cfg = AppConfig(control=ControlConfig(input_mode=InputMode.VOICE))
-    engine = SnapSlideEngine(
+    engine = OrpheusEngine(
         cfg,
         controller=DryRunController(),
         clock=clk,
