@@ -65,6 +65,8 @@ class _INPUT(ctypes.Structure):
 
 
 def _send_win32_arrow(vk_code: int) -> bool:
+    if sys.platform != "win32":
+        return False
     user32 = ctypes.WinDLL("user32", use_last_error=True)
     scan_code = int(user32.MapVirtualKeyW(vk_code, _MAPVK_VK_TO_VSC))
 

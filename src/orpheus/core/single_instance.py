@@ -43,6 +43,8 @@ class SingleInstanceGuard:
         return self._acquire_posix()
 
     def _acquire_windows(self) -> bool:
+        if sys.platform != "win32":
+            return False
         kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
         kernel32.CreateMutexW.argtypes = [ctypes.c_void_p, ctypes.c_bool, ctypes.c_wchar_p]
         kernel32.CreateMutexW.restype = ctypes.c_void_p
