@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
@@ -40,7 +41,8 @@ def test_resolve_errors_clearly() -> None:
 
 def test_negotiate_uses_native_sample_rate_not_hardcoded_44k() -> None:
     dev = _sample_devices()[0]  # native 48000 Hz
-    with patch("orpheus.audio.device.sd.check_input_settings", return_value=None):
+    fake_sd = SimpleNamespace(check_input_settings=lambda **_kw: None)
+    with patch("orpheus.audio.device._get_sd", return_value=fake_sd):
         params = negotiate_stream_params(dev, target_block_ms=8.0)
     assert params.sample_rate == 48000
     assert params.block_size in (256, 512)
@@ -54,6 +56,7 @@ def test_negotiate_falls_back_when_preferred_rate_rejected() -> None:
         if samplerate != 48000:
             raise ValueError("Unsupported rate")
 
-    with patch("orpheus.audio.device.sd.check_input_settings", side_effect=fake_check):
+    fake_sd = SimpleNamespace(check_input_settings=fake_check)
+    with patch("orpheus.audio.device._get_sd", return_value=fake_sd):
         params = negotiate_stream_params(dev, preferred_sample_rate=44100)
     assert params.sample_rate == 48000

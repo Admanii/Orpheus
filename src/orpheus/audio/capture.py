@@ -8,11 +8,11 @@ from typing import Any
 
 import numpy as np
 import numpy.typing as npt
-import sounddevice as sd
 
 from orpheus.audio.device import (
     AudioDeviceError,
     StreamParams,
+    _get_sd,
     negotiate_stream_params,
     resolve_input_device,
 )
@@ -47,7 +47,7 @@ class AudioCaptureStream:
         self._params = params
         capacity = max(params.block_size * 8, round(params.sample_rate * ring_buffer_seconds))
         self._ring_buffer = SPSCRingBuffer(capacity)
-        self._stream: sd.InputStream | None = None
+        self._stream: Any = None
         self._overflow_count = 0
         self._stream_error_count = 0
         self._last_status_flag = ""
@@ -98,7 +98,7 @@ class AudioCaptureStream:
         indata: npt.NDArray[np.float32],
         frames: int,
         time_info: Any,
-        status: sd.CallbackFlags,
+        status: Any,
     ) -> None:
         del frames, time_info
         if status:
@@ -115,6 +115,7 @@ class AudioCaptureStream:
         if self._stream is not None:
             return
         try:
+            sd = _get_sd()
             stream = sd.InputStream(
                 device=self._params.device.index,
                 channels=1,

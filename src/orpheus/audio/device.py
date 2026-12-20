@@ -6,9 +6,14 @@ import logging
 from dataclasses import dataclass
 from typing import Any
 
-import sounddevice as sd
-
 logger = logging.getLogger(__name__)
+
+
+def _get_sd() -> Any:
+    """Import `sounddevice` lazily so headless environments can import Orpheus safely."""
+    import sounddevice as sd
+
+    return sd
 
 
 class AudioDeviceError(RuntimeError):
@@ -48,6 +53,7 @@ def _nearest_power_of_two(value: float, minimum: int = 64, maximum: int = 2048) 
 def list_input_devices() -> list[AudioDeviceInfo]:
     """Return all available audio input devices reported by PortAudio."""
     try:
+        sd = _get_sd()
         raw_devices: Any = sd.query_devices()
         raw_hostapis: Any = sd.query_hostapis()
         default_in = (
@@ -139,6 +145,20 @@ def negotiate_stream_params(
             candidates.append(fallback)
 
     chosen_rate = device.default_samplerate
+    try:
+        sd = _get_sd()
+    except Exception:
+        logger.warning(
+            "Could not initialize PortAudio to validate sample rate for '%s'; using native %d Hz.",
+            device.name,
+            device.default_samplerate,
+        )
+        raw_block = chosen_rate * (target_block_ms / 1000.0)
+        block_size = _nearest_power_of_two(raw_block, minimum=64, maximum=2048)
+        return StreamParams(
+            device=device, sample_rate=chosen_rate, block_size=block_size, channels=1
+        )
+
     for rate in candidates:
         try:
             sd.check_input_settings(
